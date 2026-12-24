@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ede8df" />
     <title>느리게 걷는 파리 — Notre-Dame</title>
-    <script type="module" crossorigin src="/3DTraveler-web/assets/index-BVUXTJ5m.js"></script>
-    <link rel="stylesheet" crossorigin href="/3DTraveler-web/assets/index-DpHV66Rs.css">
+    <script type="module" crossorigin src="/3DTraveler-web/assets/index-y9Oo56Y0.js"></script>
+    <link rel="stylesheet" crossorigin href="/3DTraveler-web/assets/index-73KqI90e.css">
   </head>
   <body>
     <div id="app">
@@ -14,7 +14,7 @@
       <header class="topbar">
         <a class="brand" href="./"><span class="brand-icon">✳</span><span>LES PROMENADES<small>느리게 걷는 도시</small></span></a>
         <div class="edition">PARIS, FRANCE <span>48°51′ N · 2°21′ E</span></div>
-        <button id="help" class="outline">조작 안내 <span>?</span></button>
+        <div class="top-actions"><button id="map" class="outline" disabled>지도</button><button id="help" class="outline">조작 안내 <span>?</span></button></div>
       </header>
       <aside class="intro">
         <p class="eyebrow">01 / ÎLE DE LA CITÉ</p>
@@ -42,6 +42,13 @@
         <div class="controls-legend"><span><b>↖</b> 클릭하여 이동</span><span><b>↔</b> 드래그하여 둘러보기</span><span><b>⊕</b> 휠로 확대</span></div>
         <div class="actions"><label class="view-label">시점 <select id="view" aria-label="관람 시점"><option value="custom">자유 시점</option><option value="overview">전체 보기</option><option value="walk">여행자 따라가기</option><option value="detail">건축 올려보기</option></select></label><button id="stop">정지</button><button id="reset">시작점</button><button id="quality">화질: 높음</button><button id="motion" aria-pressed="false">동작 줄이기</button></div>
       </footer>
+      <dialog id="map-dialog" aria-labelledby="map-title" aria-describedby="map-message">
+        <div class="map-heading"><h2 id="map-title">산책 지도</h2><button id="close-map" class="outline" autofocus aria-label="지도 닫기">닫기 ×</button></div>
+        <p id="map-message" role="status">밝은 바닥이나 관람 지점을 선택해 걸어가세요.</p>
+        <svg id="tour-map" role="img" aria-label="현재 위치, 이동할 수 있는 바닥, 장애물과 관람 지점. 아래 버튼으로도 목적지를 선택할 수 있습니다."></svg>
+        <div class="map-legend"><span><i class="map-you"></i>현재 위치</span><span><i class="map-stop"></i>관람 지점</span><span><i class="map-wall"></i>기둥·좌석</span><span><i class="map-exit"></i>출입구</span></div>
+        <div id="map-places"></div><p class="map-note">현재 관광 구역의 이동 안내도입니다. 실제 성당의 평면도와는 다릅니다.</p>
+      </dialog>
       <div id="loading" class="loading"><div class="loading-card"><p class="eyebrow">LES PROMENADES / PARIS</p><h2 id="load-title">산책을 준비하고 있어요.</h2><p id="load-text">성당과 여행자를 불러오는 중</p><div class="load-line"></div><button id="retry" class="primary hidden">다시 시도</button></div></div>
       <dialog id="help-dialog"><p class="eyebrow">A SMALL GUIDE</p><h2>천천히, 원하는 곳으로.</h2><p>바닥을 짧게 클릭하면 여행자가 걸어갑니다.<br>마우스를 누른 채 움직이면 주변을 둘러봅니다.<br>휠을 굴리면 시야가 가까워지거나 멀어집니다.</p><p>왼쪽 장소 목록에서 설명을 읽고 해당 지점으로 이동할 수도 있습니다. 성당 문 앞에서는 입장 버튼을 눌러 내부로 들어가세요.</p><p>3D 화면을 클릭하거나 Tab으로 선택한 뒤 WASD / 방향키로 직접 걸어보세요. 카메라가 바라보는 방향을 기준으로 이동합니다. 하단 시점 메뉴로 전체 보기·여행자 따라가기·건축 올려보기를 선택할 수 있습니다.</p><p>Esc: 이동 정지 · ‘시작점’: 안전한 위치로 복귀</p><button id="close-help" class="primary">산책 계속하기 →</button></dialog>
     </div>
